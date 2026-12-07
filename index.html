@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dulcería · Finanzas</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1d2330;--mut:#6b7385;--bd:#e3e6ec;--ac:#e8590c;--good:#2f9e44;--bad:#e03131;--onac:#fff}
+[data-theme=dark]{--bg:#14161a;--card:#1d2026;--tx:#eceff4;--mut:#9aa3b2;--bd:#2c3038;--good:#51cf66;--bad:#ff6b6b}
+[data-theme=neon]{--bg:#0a0014;--card:#14002b;--tx:#f0e6ff;--mut:#a78bfa;--bd:#3b0a6e;--ac:#00f5d4;--good:#39ff14;--bad:#ff2e97;--onac:#04121a}
+[data-theme=retro]{--bg:#f1e4c3;--card:#fbf3dc;--tx:#3b2a1a;--mut:#8a6d4b;--bd:#c9a96e;--ac:#e67700;--good:#2b8a3e;--bad:#c92a2a}
+[data-theme=ocean]{--bg:#0b1d2a;--card:#11293b;--tx:#e6f4ff;--mut:#8fb3cc;--bd:#1f4259;--ac:#22b8cf;--good:#69db7c;--bad:#ff8787;--onac:#06222b}
+[data-theme=forest]{--bg:#eef3ea;--card:#fafcf7;--tx:#1f2d1f;--mut:#62785f;--bd:#d4dfcc;--ac:#2f9e44}
+[data-theme=candy]{--bg:#fff0f5;--card:#fff;--tx:#4a2540;--mut:#a86b96;--bd:#f7cfe0;--ac:#f06595}
+[data-theme=sunset]{--bg:#2a1233;--card:#3a1a45;--tx:#ffeede;--mut:#e0a3b8;--bd:#5a2a63;--ac:#ff7a45;--good:#ffd43b;--bad:#ff6b8b;--onac:#2a1233}
+[data-theme=choco]{--bg:#2b1d16;--card:#3a2a21;--tx:#f6e8dc;--mut:#c3a58f;--bd:#55402f;--ac:#d4a373;--good:#a9d18e;--bad:#ff8a73;--onac:#2b1d16}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent}
+header{flex:none;display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;background:var(--card);border-bottom:1px solid var(--bd);font-size:16px}
+main{flex:1;overflow:auto;padding:14px 14px 20px;-webkit-overflow-scrolling:touch}
+nav{flex:none;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+nav button{all:unset;flex:1;text-align:center;font-size:10px;color:var(--mut);padding:6px 0;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:20px}nav button.on{color:var(--ac);font-weight:700}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.top h2{margin:0;flex:1;font-size:22px}
+button.b,select,input,dialog button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px}
+button.b{cursor:pointer}button.b:hover{border-color:var(--ac)}button.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}button.x{color:var(--bad)}
+input{width:100%}input[type=color]{padding:2px;height:34px}input[type=checkbox]{width:auto}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.w{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;min-width:0;position:relative}
+.w h3{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.s6{grid-column:span 6}.s12{grid-column:span 12}@media(min-width:900px){.s6{grid-column:span 4}}
+.edit .w{outline:2px dashed var(--bd);cursor:grab}.edit .w.over{outline-color:var(--ac)}
+.tools{display:none;position:absolute;top:6px;right:8px;gap:4px}.edit .tools{display:flex}
+.tools button{all:unset;cursor:pointer;padding:1px 7px;border-radius:6px;background:var(--bg);font-size:12px}
+.kpi{font-size:26px;font-weight:700}.sub{color:var(--mut);font-size:12px}.good{color:var(--good)}.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px}td:first-child,th:first-child,td.l,th.l{text-align:left}
+tfoot td{font-weight:700;border-top:2px solid var(--bd)}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap}.row>label{width:130px;color:var(--mut)}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);width:min(92vw,440px);max-height:88vh;overflow:auto;padding:18px}
+dialog::backdrop{background:#0008}dialog .f{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}dialog .f label{font-size:12px;color:var(--mut)}
+svg text{fill:var(--mut);font-size:11px}.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bar i{display:block;height:10px;border-radius:5px}
+.bar>span:last-child,.bar>b{white-space:nowrap}.bar>span:first-child{flex:none}.bar i{flex:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+input,select{font-size:16px}.top h2{font-size:20px}.kpi{font-size:22px}
+.card td:first-child,.card th:first-child{position:sticky;left:0;background:var(--card)}
+.card td:last-child,.card th:last-child{position:sticky;right:0;background:var(--card)}
+.edit .w h3{padding-right:125px}.edit .w{cursor:default}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-bottom:10px}
+.th{display:flex;gap:3px;align-items:center;flex-wrap:wrap;cursor:pointer;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:10px;padding:8px;font:inherit;font-size:12px}
+.th span{width:14px;height:14px;border-radius:50%;border:1px solid #0003}.th.on{border-color:var(--ac)}
+[data-theme=neon] .w,[data-theme=neon] .card{border-color:#00f5d488;box-shadow:0 0 12px #00f5d433}[data-theme=neon] .kpi{text-shadow:0 0 10px currentColor}[data-theme=neon] nav button.on{text-shadow:0 0 8px var(--ac)}
+[data-theme=retro] body{font-family:"Courier New",monospace}[data-theme=retro] .w,[data-theme=retro] .card,[data-theme=retro] dialog{border:2px solid var(--tx);border-radius:4px;box-shadow:4px 4px 0 var(--tx)}[data-theme=retro] header,[data-theme=retro] nav{border-color:var(--tx)}
+[data-theme=candy] .w,[data-theme=candy] .card{border-radius:20px}
+</style></head><body>
+<header><span>🍬</span><b id="shop"></b></header><main id="main"></main>
+<nav><button data-v="dash"><i>📊</i>Inicio</button><button data-v="dias"><i>🗓️</i>Diario</button><button data-v="gastos"><i>🧾</i>Gastos</button><button data-v="cake"><i>🎂</i>Cake</button><button data-v="deuda"><i>💸</i>Deuda</button><button data-v="ajustes"><i>⚙️</i>Ajustes</button></nav>
+<datalist id="dl_socios"></datalist><dialog id="dlg"></dialog>
+<script>
+const SEED={"fondo":64544,"fondoFecha":"2026-09-01","split":[["Roxana",0.35],["Yoel",0.3],["Ibier",0.35]],"products":[{"id":"m","name":"Marquesita","price":130,"cost":60,"color":"#e8590c"},{"id":"p","name":"Piquinini","price":100,"cost":55,"color":"#1c7ed6"},{"id":"t","name":"Tokotoko","price":60,"cost":22,"color":"#2f9e44"}],"days":[{"date":"2026-09-01","prod":{"m":40,"p":0,"t":0},"cost":{"m":60,"p":55,"t":22},"sold":{"m":30,"p":0,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-04","prod":{"m":40,"p":36,"t":0},"cost":{"m":60,"p":55,"t":22},"sold":{"m":23,"p":30,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-05","prod":{"m":20,"p":0,"t":0},"cost":{"m":60,"p":55,"t":22},"sold":{"m":20,"p":0,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-06","prod":{"m":40,"p":17,"t":0},"cost":{"m":60,"p":55,"t":22},"sold":{"m":38,"p":17,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-10","prod":{"m":40,"p":0,"t":60},"cost":{"m":60,"p":55,"t":22},"sold":{"m":35,"p":0,"t":60},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-11","prod":{"m":0,"p":0,"t":55},"cost":{"m":60,"p":55,"t":28},"sold":{"m":0,"p":0,"t":54},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-12","prod":{"m":60,"p":0,"t":0},"cost":{"m":60,"p":55,"t":22},"sold":{"m":57,"p":0,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-14","prod":{"m":40,"p":30,"t":53},"cost":{"m":60,"p":61,"t":28},"sold":{"m":35,"p":30,"t":53},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-15","prod":{"m":0,"p":0,"t":126},"cost":{"m":60,"p":55,"t":27},"sold":{"m":0,"p":0,"t":121},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-16","prod":{"m":20,"p":0,"t":0},"cost":{"m":62.5,"p":55,"t":22},"sold":{"m":15,"p":0,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-17","prod":{"m":0,"p":0,"t":118},"cost":{"m":60,"p":55,"t":28},"sold":{"m":0,"p":0,"t":100},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-18","prod":{"m":60,"p":0,"t":0},"cost":{"m":63,"p":55,"t":22},"sold":{"m":56,"p":0,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-20","prod":{"m":60,"p":0,"t":110},"cost":{"m":62,"p":55,"t":28},"sold":{"m":51,"p":0,"t":96},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-21","prod":{"m":0,"p":0,"t":58},"cost":{"m":60,"p":55,"t":29},"sold":{"m":0,"p":0,"t":50},"price":{"m":130,"p":100,"t":70}},{"date":"2026-09-22","prod":{"m":0,"p":0,"t":60},"cost":{"m":60,"p":55,"t":29},"sold":{"m":0,"p":0,"t":60},"price":{"m":130,"p":100,"t":70}},{"date":"2026-09-24","prod":{"m":0,"p":0,"t":142},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":116},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-25","prod":{"m":40,"p":0,"t":0},"cost":{"m":62,"p":55,"t":22},"sold":{"m":30,"p":0,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-29","prod":{"m":0,"p":0,"t":80},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":70},"price":{"m":130,"p":100,"t":60}},{"date":"2026-09-30","prod":{"m":0,"p":0,"t":90},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":89},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-01","prod":{"m":0,"p":0,"t":93},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":90},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-02","prod":{"m":0,"p":0,"t":86},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":68},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-05","prod":{"m":0,"p":0,"t":84},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":60},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-07","prod":{"m":100,"p":0,"t":0},"cost":{"m":62,"p":55,"t":22},"sold":{"m":84,"p":0,"t":0},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-08","prod":{"m":0,"p":0,"t":60},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":60},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-09","prod":{"m":0,"p":0,"t":77},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":73},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-10","prod":{"m":0,"p":0,"t":155},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":133},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-11","prod":{"m":0,"p":0,"t":84},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":70},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-13","prod":{"m":0,"p":0,"t":82},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":77},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-14","prod":{"m":0,"p":0,"t":80},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":71},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-16","prod":{"m":0,"p":0,"t":80},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":38},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-18","prod":{"m":0,"p":0,"t":78},"cost":{"m":60,"p":55,"t":30},"sold":{"m":0,"p":0,"t":57},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-20","prod":{"m":0,"p":29,"t":72},"cost":{"m":60,"p":52,"t":30},"sold":{"m":0,"p":20,"t":64},"price":{"m":130,"p":100,"t":60}},{"date":"2026-10-24","prod":{"m":100,"p":0,"t":78},"cost":{"m":62.5,"p":55,"t":30},"sold":{"m":80,"p":0,"t":76},"price":{"m":130,"p":100,"t":60}}],"gastos":[{"id":1,"monto":22000,"motivo":"SACO DE AZUCAR","fecha":"2026-09-02"},{"id":2,"monto":23000,"motivo":"SACO DE HARINA","fecha":"2026-09-02"},{"id":3,"monto":230,"motivo":"FALTANTE","fecha":"2026-09-05"},{"id":4,"monto":10200,"motivo":"60 HUEVOS","fecha":"2026-09-13"},{"id":5,"monto":9600,"motivo":"60 HUEVOS","fecha":"2026-09-15"},{"id":6,"monto":25500,"motivo":"SACO DE AZUCAR","fecha":"2026-09-18"},{"id":7,"monto":19000,"motivo":"SACO DE HARINA","fecha":"2026-09-24"},{"id":8,"monto":3300,"motivo":"30 HUEVOS","fecha":"2026-10-14"},{"id":9,"monto":21500,"motivo":"SACO DE HARINA","fecha":"2026-10-14"}],"cake":[{"id":1,"costo":2500,"ganancia":0,"fecha":"2026-09-13"},{"id":2,"costo":2500,"ganancia":3000,"fecha":"2026-09-15"},{"id":3,"costo":1250,"ganancia":1750,"fecha":"2026-09-16"},{"id":4,"costo":2500,"ganancia":2500,"fecha":"2026-09-30"}]};
+const MESES=['Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago'],MNUM=[9,10,11,12,1,2,3,4,5,6,7,8];
+const THEMES={light:['Claro','#f4f5f7','#ffffff','#e8590c'],dark:['Oscuro','#14161a','#1d2026','#e8590c'],neon:['Neón','#0a0014','#14002b','#00f5d4'],retro:['Retro','#f1e4c3','#fbf3dc','#e67700'],ocean:['Océano','#0b1d2a','#11293b','#22b8cf'],forest:['Bosque','#eef3ea','#fafcf7','#2f9e44'],candy:['Dulce','#fff0f5','#ffffff','#f06595'],sunset:['Atardecer','#2a1233','#3a1a45','#ff7a45'],choco:['Chocolate','#2b1d16','#3a2a21','#d4a373']};
+const WIDGETS={kpi_fondo:['Efectivo en caja',12],kpi_efec:['Efectivo generado',6],kpi_gan:['Ganancias generadas',6],kpi_gas:['Gastos',6],kpi_deuda:['Deuda total',6],deuda_socio:['Deuda por socio',12],
+ mensual:['Efectivo y ganancia por mes',12],reparto:['Reparto de ganancias',12],productos:['Ventas por producto',12],merma:['Producción vs venta',12],tendencia:['Tendencia diaria (efectivo)',12],gastos:['Últimos gastos',12]};
+const DEF_CFG={shop:'Mi Dulcería',theme:'light',accent:null,cur:'$',
+ widgets:Object.keys(WIDGETS).map(id=>({id,span:WIDGETS[id][1],on:true}))};
+let S={cfg:DEF_CFG,data:SEED},view='dash',edit=false,mes='all';
+const hoy=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),$=s=>document.querySelector(s),money=n=>S.cfg.cur+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),num=v=>+v||0;
+const ym=d=>d.slice(0,7),mIdx=d=>MNUM.indexOf(+d.slice(5,7));
+function save(){try{localStorage.setItem('dulceria',JSON.stringify(S))}catch(e){}}
+function norm(){S.cfg={...DEF_CFG,...S.cfg};S.data.deudas=S.data.deudas||[];if(!THEMES[S.cfg.theme])S.cfg.theme='light';
+ const L=S.cfg.widgets=S.cfg.widgets.filter(w=>WIDGETS[w.id]);Object.keys(WIDGETS).forEach(id=>{if(!L.find(w=>w.id==id))L.push({id,span:WIDGETS[id][1],on:true})})}
+async function load(){S=JSON.parse(JSON.stringify(S));try{const s=JSON.parse(localStorage.getItem('dulceria')||'null');if(s)S=s}catch(e){}norm()}
+// ---- cálculos
+const P=()=>S.data.products;
+const efec=d=>P().reduce((a,p)=>a+num(d.sold[p.id])*num(d.price[p.id]),0);
+const costo=d=>P().reduce((a,p)=>a+num(d.prod[p.id])*num(d.cost[p.id]),0);
+const gan=d=>efec(d)-costo(d);
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+function T(){const D=S.data.days,g=sum(S.data.gastos,x=>num(x.monto)),ck=sum(S.data.cake,x=>num(x.costo)),cg=sum(S.data.cake,x=>num(x.ganancia));
+ const cp=sum(D,costo)+ck;return{efec:sum(D,efec),costo:cp,gan:sum(D,gan)+cg,gastos:g,fondo:num(S.data.fondo)-g+cp,cakeG:cg,ganDias:sum(D,gan),deuda:sum(S.data.deudas,x=>num(x.monto))}}
+// ---- gráficos SVG
+function bars(labels,series,colors,h=190){const W=360,m=26,max=Math.max(1,...series.flat()),bw=(W-m)/labels.length,n=series.length;
+ let o=`<svg viewBox="0 0 ${W} ${h}" width="100%"><line x1="${m}" x2="${W}" y1="${h-20}" y2="${h-20}" stroke="var(--bd)"/>`;
+ labels.forEach((l,i)=>{series.forEach((s,k)=>{const v=Math.max(0,s[i]),hh=(h-40)*v/max,w=(bw-8)/n;
+  o+=`<rect x="${m+i*bw+4+k*w}" y="${h-20-hh}" width="${w-1}" height="${hh}" rx="3" fill="${colors[k]}"><title>${l}: ${money(s[i])}</title></rect>`});
+  o+=`<text x="${m+i*bw+bw/2}" y="${h-6}" text-anchor="middle">${l}</text>`});
+ return o+`<text x="0" y="12">${money(max)}</text></svg>`}
+function line(pts,color,h=190){const W=360,m=34;if(pts.length<2)return'<div class="sub">Sin datos suficientes</div>';const max=Math.max(1,...pts.map(p=>p.v)),dx=(W-m)/(pts.length-1);
+ const xy=pts.map((p,i)=>[m+i*dx,h-24-(h-44)*p.v/max]);
+ return`<svg viewBox="0 0 ${W} ${h}" width="100%"><polyline fill="none" stroke="${color}" stroke-width="2.5" points="${xy.map(a=>a.join(',')).join(' ')}"/>`+
+ xy.map((a,i)=>`<circle cx="${a[0]}" cy="${a[1]}" r="3.5" fill="${color}"><title>${pts[i].l}: ${money(pts[i].v)}</title></circle>`).join('')+
+ `<text x="0" y="12">${money(max)}</text><text x="${m}" y="${h-6}">${pts[0].l}</text><text x="${W}" y="${h-6}" text-anchor="end">${pts[pts.length-1].l}</text></svg>`}
+// ---- widgets
+function renderW(id){const t=T(),D=S.data.days;
+ const kpi=(v,s,c='')=>`<div class="kpi ${c}">${money(v)}</div><div class="sub">${s}</div>`;
+ switch(id){
+ case'kpi_fondo':{const re=t.fondo-t.deuda;return`<div class="sub">Ideal (sin deuda)</div><div class="kpi">${money(t.fondo)}</div><div class="sub" style="margin-top:8px">Real (− deuda ${money(t.deuda)})</div><div class="kpi ${re<0?'bad':'good'}">${money(re)}</div>`}
+ case'kpi_deuda':return kpi(t.deuda,`${S.data.deudas.length} registros`,t.deuda>0?'bad':'');
+ case'deuda_socio':{const acc={};S.data.deudas.forEach(d=>{const k=(d.socio||'').trim()||'Sin socio';acc[k]=(acc[k]||0)+num(d.monto)});const r=Object.entries(acc).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...r.map(x=>Math.abs(x[1])));
+  return r.length?r.map(([n,v])=>`<div class="bar"><span style="width:80px">${n}</span><i style="width:${45*Math.abs(v)/mx}%;background:var(--bad)"></i><b style="margin-left:auto">${money(v)}</b></div>`).join(''):'<div class="sub">Sin deudas registradas 🎉</div>'}
+ case'kpi_efec':return kpi(t.efec,`${D.length} días con actividad`);
+ case'kpi_gan':return kpi(t.gan,`Costo de producción ${money(t.costo)}`,'good');
+ case'kpi_gas':return kpi(t.gastos,`${S.data.gastos.length} compras registradas`,'bad');
+ case'mensual':{const e=MESES.map((_,i)=>sum(D.filter(d=>mIdx(d.date)==i),efec)),g=MESES.map((_,i)=>sum(D.filter(d=>mIdx(d.date)==i),gan));
+  return bars(MESES,[e,g],['var(--ac)','var(--good)'])+`<div class="legend"><span><b style="background:var(--ac)"></b>Efectivo</span><span><b style="background:var(--good)"></b>Ganancia</span></div>`}
+ case'reparto':return S.data.split.map(([n,p])=>`<div class="bar"><span style="width:70px">${n}</span><i style="width:${p*100}%;background:var(--ac);opacity:.85"></i><b style="margin-left:auto">${money(t.ganDias*p)}</b></div><div class="sub" style="margin:-4px 0 4px 78px">${Math.round(p*100)}%</div>`).join('');
+ case'productos':{const r=P().map(p=>({p,v:sum(D,d=>num(d.sold[p.id])*num(d.price[p.id])),u:sum(D,d=>num(d.sold[p.id]))})),mx=Math.max(1,...r.map(x=>x.v));
+  return r.map(x=>`<div class="bar"><span style="width:90px">${x.p.name}</span><i style="width:${70*x.v/mx}%;background:${x.p.color}"></i><span style="margin-left:auto"><b>${money(x.v)}</b> <span class="sub">${x.u} uds</span></span></div>`).join('')}
+ case'merma':return`<table><tr><th>Producto</th><th>Producido</th><th>Vendido</th><th>Sobrante</th></tr>`+P().map(p=>{const a=sum(D,d=>num(d.prod[p.id])),b=sum(D,d=>num(d.sold[p.id]));return`<tr><td>${p.name}</td><td>${a}</td><td>${b}</td><td class="${a-b>0?'bad':''}">${a-b}</td></tr>`}).join('')+`</table>`;
+ case'tendencia':return line([...D].sort((a,b)=>a.date<b.date?-1:1).slice(-30).map(d=>({l:d.date.slice(5),v:efec(d)})),'var(--ac)');
+ case'gastos':return`<table>`+[...S.data.gastos].sort((a,b)=>a.fecha<b.fecha?1:-1).slice(0,6).map(g=>`<tr><td class="l">${g.motivo}<div class="sub">${g.fecha}</div></td><td>${money(g.monto)}</td></tr>`).join('')+`</table>`}}
+function dash(){const m=$('#main');
+ m.innerHTML=`<div class="top"><h2>Dashboard</h2><button class="b" id="ed">${edit?'✔ Listo':'🎨 Personalizar'}</button></div><div class="grid ${edit?'edit':''}" id="g"></div>`;
+ $('#ed').onclick=()=>{edit=!edit;save();dash()};
+ const g=$('#g');S.cfg.widgets.filter(w=>edit||w.on).forEach(w=>{const el=document.createElement('div');el.className=`w s${w.span}`;el.dataset.id=w.id;
+  el.style.opacity=w.on?1:.35;
+  el.innerHTML=`<h3>${WIDGETS[w.id][0]}</h3>${renderW(w.id)}<div class="tools"><button data-a="u">▲</button><button data-a="d">▼</button><button data-a="s">↔</button><button data-a="o">${w.on?'👁':'🚫'}</button></div>`;
+  el.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{const a=b.dataset.a,L=S.cfg.widgets,i=L.indexOf(w);
+   if(a=='o')w.on=!w.on;else if(a=='s')w.span=w.span==6?12:6;else{const j=i+(a=='u'?-1:1);if(j>=0&&j<L.length)[L[i],L[j]]=[L[j],L[i]]}save();dash()});
+  g.appendChild(el)})}
+// ---- registro diario
+function dias(){const m=$('#main'),D=S.data.days.filter(d=>mes=='all'||mIdx(d.date)==mes).sort((a,b)=>a.date<b.date?1:-1);
+ m.innerHTML=`<div class="top"><h2>Registro diario</h2><select id="mf"><option value="all">Todo el año</option>${MESES.map((x,i)=>`<option value="${i}" ${mes==i?'selected':''}>${x}</option>`).join('')}</select><button class="b p" id="add">+ Agregar día</button></div>
+ <div class="card"><table><thead><tr><th>Fecha</th>${P().map(p=>`<th>${p.name}<br>prod/vend</th>`).join('')}<th>Efectivo</th><th>Costo prod.</th><th>Ganancia</th><th></th></tr></thead><tbody>`+
+ D.map(d=>`<tr><td>${d.date}</td>${P().map(p=>`<td>${num(d.prod[p.id])} / ${num(d.sold[p.id])}</td>`).join('')}<td>${money(efec(d))}</td><td>${money(costo(d))}</td><td class="${gan(d)<0?'bad':'good'}">${money(gan(d))}</td><td><button class="b" data-e="${d.date}">✏️</button> <button class="b x" data-d="${d.date}">🗑</button></td></tr>`).join('')+
+ `</tbody><tfoot><tr><td>Total</td>${P().map(p=>`<td>${sum(D,d=>num(d.prod[p.id]))} / ${sum(D,d=>num(d.sold[p.id]))}</td>`).join('')}<td>${money(sum(D,efec))}</td><td>${money(sum(D,costo))}</td><td>${money(sum(D,gan))}</td><td></td></tr></tfoot></table></div>`;
+ $('#mf').onchange=e=>{mes=e.target.value=='all'?'all':+e.target.value;dias()};$('#add').onclick=()=>diaForm();
+ m.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>diaForm(S.data.days.find(d=>d.date==b.dataset.e)));
+ m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar el día '+b.dataset.d+'?')){S.data.days=S.data.days.filter(d=>d.date!=b.dataset.d);save();dias()}})}
+function dialog(html,onOk){const d=$('#dlg');d.innerHTML=`<form method="dialog">${html}<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="b" value="x" formnovalidate>Cancelar</button><button class="b p" value="ok">Guardar</button></div></form>`;
+ d.returnValue='';d.onclose=()=>{if(d.returnValue=='ok')onOk(d)};d.showModal()}
+function diaForm(d){const n=!d;d=d||{date:hoy(),prod:{},sold:{},cost:{},price:{}};
+ dialog(`<h3 style="margin-top:0">${n?'Nuevo día':'Editar '+d.date}</h3><div class="f"><label>Fecha<input type="date" id="fd" value="${d.date}" ${n?'':'disabled'}></label><span></span>`+
+ P().map(p=>`<label>${p.name} · producido<input type="number" min="0" id="p_${p.id}" value="${d.prod[p.id]??''}"></label><label>${p.name} · vendido<input type="number" min="0" id="s_${p.id}" value="${d.sold[p.id]??''}"></label>
+ <label>Precio venta<input type="number" step="any" id="pr_${p.id}" value="${d.price[p.id]??p.price}"></label><label>Costo unitario<input type="number" step="any" id="c_${p.id}" value="${d.cost[p.id]??p.cost}"></label>`).join('')+`</div>`,
+ q=>{const r={date:q.querySelector('#fd').value,prod:{},sold:{},cost:{},price:{}};if(!r.date)return;
+  P().forEach(p=>{r.prod[p.id]=num(q.querySelector('#p_'+p.id).value);r.sold[p.id]=num(q.querySelector('#s_'+p.id).value);r.price[p.id]=num(q.querySelector('#pr_'+p.id).value);r.cost[p.id]=num(q.querySelector('#c_'+p.id).value)});
+  const i=S.data.days.findIndex(x=>x.date==r.date);if(i>=0)S.data.days[i]=r;else S.data.days.push(r);save();dias()})}
+// ---- listas simples (gastos / cake)
+function lista(key,title,cols,fields){const m=$('#main'),L=S.data[key].slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
+ m.innerHTML=`<div class="top"><h2>${title}</h2><button class="b p" id="add">+ Agregar</button></div><div class="card"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}<th></th></tr></thead><tbody>`+
+ L.map(r=>`<tr>${cols.map(c=>`<td class="${c[2]?'':'l'}">${c[2]?money(r[c[1]]):r[c[1]]}</td>`).join('')}<td><button class="b x" data-d="${r.id}">🗑</button></td></tr>`).join('')+
+ `</tbody><tfoot><tr>${cols.map((c,i)=>`<td class="${c[2]?'':'l'}">${c[2]?money(sum(L,x=>num(x[c[1]]))):(i?'':'Total')}</td>`).join('')}<td></td></tr></tfoot></table></div>`;
+ $('#add').onclick=()=>dialog(`<h3 style="margin-top:0">Agregar</h3><div class="f">${fields.map(f=>`<label>${f[0]}<input id="f_${f[1]}" type="${f[2]=='socio'?'text':f[2]}" ${f[2]=='socio'?'list="dl_socios"':''} ${f[2]=='number'?'step="any"':''} value="${f[2]=='date'?hoy():''}"></label>`).join('')}</div>`,
+  q=>{const r={id:Date.now()};fields.forEach(f=>r[f[1]]=f[2]=='number'?num(q.querySelector('#f_'+f[1]).value):q.querySelector('#f_'+f[1]).value);S.data[key].push(r);save();lista(key,title,cols,fields)});
+ m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar registro?')){S.data[key]=S.data[key].filter(x=>x.id!=b.dataset.d);save();lista(key,title,cols,fields)}})}
+// ---- ajustes
+function ajustes(){const m=$('#main'),c=S.cfg;
+ m.innerHTML=`<div class="top"><h2>Ajustes</h2></div><div class="card"><h3>Apariencia</h3>
+ <div class="row"><label>Nombre del negocio</label><input id="a_shop" value="${c.shop}"></div>
+ <h3>Tema</h3><div class="themes">${Object.entries(THEMES).map(([k,t])=>`<button class="th ${c.theme==k?'on':''}" data-t="${k}"><span style="background:${t[1]}"></span><span style="background:${t[2]}"></span><span style="background:${t[3]}"></span>${t[0]}</button>`).join('')}</div>
+ <div class="row"><label>Color de acento</label><input type="color" id="a_ac" value="${c.accent||THEMES[c.theme][3]}" style="width:70px"><button class="b" id="a_acr">Color del tema</button></div>
+ <div class="row"><label>Símbolo de moneda</label><input id="a_cur" value="${c.cur}" style="width:70px"></div>
+ <div class="row"><label>Fondo inicial</label><input type="number" id="a_fon" value="${S.data.fondo}" style="width:140px"></div>
+ <button class="b" id="a_reset">Restablecer disposición del dashboard</button></div><br>
+ <div class="card"><h3>Productos (precio y costo por defecto en nuevos registros)</h3><table><tr><th class="l">Nombre</th><th>Precio</th><th>Costo</th><th>Color</th><th></th></tr>`+
+ P().map((p,i)=>`<tr><td><input data-i="${i}" data-k="name" value="${p.name}"></td><td><input type="number" data-i="${i}" data-k="price" value="${p.price}"></td><td><input type="number" data-i="${i}" data-k="cost" value="${p.cost}"></td><td><input type="color" data-i="${i}" data-k="color" value="${p.color}"></td><td><button class="b x" data-rm="${i}">🗑</button></td></tr>`).join('')+
+ `</table><button class="b" id="a_np" style="margin-top:8px">+ Producto</button></div><br>
+ <div class="card"><h3>Reparto de ganancias (debe sumar 100%)</h3>`+S.data.split.map((s,i)=>`<div class="row"><input data-s="${i}" data-k="0" value="${s[0]}" style="width:180px"><input type="number" data-s="${i}" data-k="1" value="${Math.round(s[1]*100)}" style="width:80px"> %<button class="b x" data-rs="${i}">🗑</button></div>`).join('')+`<button class="b" id="a_ns">+ Socio</button></div><br>
+ <div class="card"><h3>Datos</h3><button class="b" id="a_bk">💾 Exportar respaldo (JSON)</button> <button class="b" id="a_csv">📄 Exportar registro diario (CSV)</button> <label class="b" style="cursor:pointer">📂 Importar respaldo<input type="file" id="a_im" accept=".json" hidden></label></div>`;
+ const ap=()=>{c.shop=$('#a_shop').value;c.accent=$('#a_ac').value;c.cur=$('#a_cur').value||'$';S.data.fondo=num($('#a_fon').value);skin();save()};
+ ['#a_shop','#a_ac','#a_cur','#a_fon'].forEach(s=>$(s).onchange=ap);
+ m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{c.theme=b.dataset.t;c.accent=null;skin();save();ajustes()});$('#a_acr').onclick=()=>{c.accent=null;skin();save();ajustes()};
+ m.querySelectorAll('[data-i]').forEach(i=>i.onchange=()=>{const p=P()[i.dataset.i],k=i.dataset.k;p[k]=k=='name'||k=='color'?i.value:num(i.value);save()});
+ m.querySelectorAll('[data-s]').forEach(i=>i.onchange=()=>{const s=S.data.split[i.dataset.s];if(i.dataset.k==0)s[0]=i.value;else s[1]=num(i.value)/100;save()});
+ m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(P().length>1&&confirm('¿Quitar producto? Sus datos históricos se conservan pero dejarán de mostrarse.')){P().splice(b.dataset.rm,1);save();ajustes()}});
+ m.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{S.data.split.splice(b.dataset.rs,1);save();ajustes()});
+ $('#a_np').onclick=()=>{P().push({id:'p'+Date.now(),name:'Nuevo',price:0,cost:0,color:'#7048e8'});save();ajustes()};
+ $('#a_ns').onclick=()=>{S.data.split.push(['Socio',0]);save();ajustes()};
+ $('#a_reset').onclick=()=>{c.widgets=DEF_CFG.widgets.map(w=>({...w}));save();alert('Listo')};
+ const out=async(n,t)=>{const C=window.Capacitor,F=C&&C.Plugins&&C.Plugins.Filesystem,Sh=C&&C.Plugins&&C.Plugins.Share;
+  if(F&&Sh){try{const r=await F.writeFile({path:n,data:t,directory:'CACHE',encoding:'utf8'});await Sh.share({title:n,url:r.uri});return}catch(e){if(/cancel/i.test(e&&e.message||''))return}}
+  Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([t])),download:n}).click()};
+ $('#a_bk').onclick=()=>out('respaldo-dulceria.json',JSON.stringify(S));
+ $('#a_csv').onclick=()=>out('registro-diario.csv','\ufeff'+['fecha',...P().flatMap(p=>[p.name+' producido',p.name+' vendido']),'efectivo','costo','ganancia'].join(',')+'\n'+S.data.days.map(d=>[d.date,...P().flatMap(p=>[num(d.prod[p.id]),num(d.sold[p.id])]),efec(d),costo(d),gan(d)].join(',')).join('\n'));
+ $('#a_im').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(!j.data||!j.cfg)throw 0;S=j;norm();save();skin();alert('Respaldo importado');ajustes()}catch{alert('Archivo no válido')}})}}
+// ---- arranque
+function skin(){document.documentElement.dataset.theme=S.cfg.theme;S.cfg.accent?document.documentElement.style.setProperty('--ac',S.cfg.accent):document.documentElement.style.removeProperty('--ac');$('#shop').textContent=S.cfg.shop}
+function go(v){view=v;$('#main').scrollTop=0;$('#dl_socios').innerHTML=S.data.split.map(x=>`<option value="${x[0]}">`).join('');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+ ({dash,dias,ajustes,gastos:()=>lista('gastos','Gastos',[['Motivo','motivo'],['Fecha','fecha'],['Monto','monto',1]],[['Motivo','motivo','text'],['Monto','monto','number'],['Fecha','fecha','date']]),
+  deuda:()=>lista('deudas','Deuda',[['Fecha','fecha'],['Socio','socio'],['Monto','monto',1],['Motivo','motivo']],[['Fecha','fecha','date'],['Socio','socio','socio'],['Monto (negativo = abono)','monto','number'],['Motivo','motivo','text']]),
+  cake:()=>lista('cake','Cake / Extras',[['Fecha','fecha'],['Costo','costo',1],['Ganancia','ganancia',1]],[['Costo','costo','number'],['Ganancia','ganancia','number'],['Fecha','fecha','date']])})[v]()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+load().then(()=>{skin();go('dash')});
+</script></body></html>
